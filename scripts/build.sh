@@ -21,9 +21,11 @@ esac
 case "$ARCH" in
   arm64)
     ARCH_OPT="--arm64=true"
+    MACHO_ARCH=arm64
     ;;
   *)
     ARCH_OPT=""
+    MACHO_ARCH=x86_64
     ;;
 esac
 
@@ -106,6 +108,10 @@ else
   python scripts/mk_make.py $ARCH_OPT
   (cd build && make -j4 && cp z3$EXECUTABLE_EXT $BIN/$SOLVER$EXECUTABLE_EXT)
   strip $BIN/$SOLVER$EXECUTABLE_EXT
+fi
+
+if [[ "$RUNNER_OS" == 'macOS' ]] ; then
+  lipo $BIN/$SOLVER -verify_arch $MACHO_ARCH
 fi
 
 $BIN/$SOLVER$EXECUTABLE_EXT --version
