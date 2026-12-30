@@ -98,7 +98,7 @@ if [[ ! -f scripts/mk_make.py || ( "$RUNNER_OS" == 'Windows' && "$ARCH" == 'arm6
     -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded)
   if [[ "$RUNNER_OS" == 'Linux' ]] ; then
     # Ubuntu's GCC hardens by default, the GCC of manylinux_2_28 does not
-    CMAKE_ARGS+=("-DCMAKE_CXX_FLAGS=-fPIE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection"
+    CMAKE_ARGS+=("-DCMAKE_CXX_FLAGS=-fPIE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fcf-protection"
       "-DCMAKE_EXE_LINKER_FLAGS=-pie -Wl,-z,relro,-z,now")
   fi
   if [[ "$RUNNER_OS" == 'Windows' && "$ARCH" != 'arm64' ]] ; then
